@@ -1,5 +1,7 @@
-// Wklej tutaj adres aplikacji internetowej z Google Apps Script (kończy się na /exec).
-// Instrukcja: INSTRUKCJA.md, krok "Lista życzeń".
+// Ustawienia listy życzeń. Wystarczy JEDNO z poniższych.
+// jsonblob    - kod schowka JSONBlob (strona organizatora → "Uruchom listę życzeń")
+// adresZyczen - adres aplikacji Google Apps Script (kończy się na /exec)
 window.USTAWIENIA = {
+  jsonblob: "",
   adresZyczen: "",
 };

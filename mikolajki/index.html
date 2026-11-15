@@ -122,7 +122,11 @@
 
   const $ = (id) => document.getElementById(id);
   const dane = window.LOSOWANIE;
-  const URL_ZYCZEN = (window.USTAWIENIA && window.USTAWIENIA.adresZyczen || "").trim();
+  const UST = window.USTAWIENIA || {};
+  const URL_ZYCZEN = (UST.adresZyczen || "").trim();            // Google Apps Script (opcjonalnie)
+  const BLOB_ID = (UST.jsonblob || "").trim();                   // JSONBlob - bez logowania
+  const BLOB_URL = BLOB_ID ? "https://jsonblob.com/api/jsonBlob/" + BLOB_ID : "";
+  const ZYCZENIA_WLACZONE = !!(URL_ZYCZEN || BLOB_URL);
   let ja = null; // imię zalogowanej osoby
 
   if (!dane) {
@@ -137,17 +141,42 @@
   const zenskie = (im) => /a$/i.test(im.trim());
 
   // ---------- życzenia (Google Apps Script) ----------
+  async function wczytajBlob() {
+    const r = await fetch(BLOB_URL, { cache: "no-store", headers: { Accept: "application/json" } });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    return (j && j.zyczenia) || {};
+  }
+
   async function pobierzZyczenie(imie) {
-    const r = await fetch(URL_ZYCZEN + "?imie=" + encodeURIComponent(Mikolaj.norm(imie)) + "&t=" + Date.now());
+    const klucz = Mikolaj.norm(imie);
+    if (BLOB_URL) {
+      const wszystkie = await wczytajBlob();
+      return ((wszystkie[klucz] || {}).zyczenie || "").toString();
+    }
+    const r = await fetch(URL_ZYCZEN + "?imie=" + encodeURIComponent(klucz) + "&t=" + Date.now());
     const j = await r.json();
     return (j.zyczenie || "").toString();
   }
 
   async function zapiszZyczenie(imie, tekst) {
-    // text/plain = brak zapytania wstępnego CORS, Apps Script to obsługuje
+    const klucz = Mikolaj.norm(imie);
+    if (BLOB_URL) {
+      // pobierz najświeższą wersję tuż przed zapisem, żeby nie nadpisać cudzych życzeń
+      const wszystkie = await wczytajBlob();
+      wszystkie[klucz] = { imie, zyczenie: tekst.slice(0, 1000), czas: new Date().toISOString() };
+      const r = await fetch(BLOB_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ zyczenia: wszystkie }),
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return;
+    }
+    // Google Apps Script: text/plain = brak zapytania wstępnego CORS
     const r = await fetch(URL_ZYCZEN, {
       method: "POST",
-      body: JSON.stringify({ klucz: Mikolaj.norm(imie), imie, zyczenie: tekst }),
+      body: JSON.stringify({ klucz, imie, zyczenie: tekst }),
     });
     const j = await r.json();
     if (!j.ok) throw new Error(j.blad || "błąd zapisu");
@@ -155,7 +184,7 @@
 
   async function pokazZyczenia(ja, wylosowany) {
     $("jegoTytul").textContent = `🎄 ${wylosowany} ${zenskie(wylosowany) ? "chciałaby" : "chciałby"} dostać:`;
-    if (!URL_ZYCZEN) {
+    if (!ZYCZENIA_WLACZONE) {
       $("ramkaJego").style.display = "none";
       $("ramkaMoja").style.display = "none";
       return;
