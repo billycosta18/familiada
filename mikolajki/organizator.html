@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizator – nowe losowanie</title>
+<style>
+  body { font-family:system-ui, sans-serif; max-width:720px; margin:30px auto; padding:0 16px; color:#222; background:#faf7f2; }
+  h1 { color:#b3202a; }
+  textarea { width:100%; height:220px; font-size:16px; padding:10px; border-radius:8px; border:1px solid #ccc; }
+  button { padding:12px 20px; font-size:16px; border-radius:8px; border:none; background:#1f5e3b; color:#fff; cursor:pointer; margin:8px 8px 0 0; }
+  .uwaga { background:#fff3cd; border:1px solid #e6c65c; padding:12px; border-radius:8px; }
+  #wiadomosc { width:100%; height:80px; font-size:15px; padding:8px; }
+  #wynik { display:none; }
+</style>
+</head>
+<body>
+<h1>🎅 Nowe losowanie (dla organizatora)</h1>
+<p class="uwaga">Ta strona <b>nigdy nie pokazuje, kto kogo wylosował</b>. Tworzy tylko zaszyfrowany plik
+  <code>losowanie.js</code>, który wrzucasz na GitHuba w miejsce starego.</p>
+
+<p>Uczestnicy (jedno imię w linii):</p>
+<textarea id="imiona">Mariola
+Jacek
+Łukasz
+Ola
+Sebastian
+Daniel
+Angelika
+Karolina
+Konrad
+Paweł
+Anita</textarea>
+<br>
+<button id="losuj">🎲 Losuj i pobierz losowanie.js</button>
+
+<div id="wynik">
+  <h2>✅ Gotowe! Plik losowanie.js został pobrany.</h2>
+  <ol>
+    <li>Na GitHubie wejdź w repozytorium → <b>Add file → Upload files</b> → wrzuć <code>losowanie.js</code> → <b>Commit changes</b>.</li>
+    <li>Odczekaj ok. minuty i wyślij wszystkim wiadomość:</li>
+  </ol>
+  <textarea id="wiadomosc"></textarea>
+  <button id="kopiuj">📋 Kopiuj wiadomość</button>
+</div>
+
+<script src="mikolaj.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let bylo = false;
+  const adres = location.href.replace(/organizator\.html.*$/, "");
+
+  $("losuj").onclick = async () => {
+    if (bylo && !confirm("Losujesz ponownie - musisz wtedy wrzucić NOWY plik na GitHuba. Kontynuować?")) return;
+    let wynik;
+    try { wynik = await Mikolaj.przygotuj($("imiona").value.split("\n")); }
+    catch (e) { alert(e.message); return; }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([Mikolaj.doPliku(wynik.dane)], { type: "text/javascript" }));
+    a.download = "losowanie.js";
+    a.click();
+    bylo = true;
+    $("wiadomosc").value = `🎅 Losowanie Mikołajkowe! Wejdź na ${adres} , wpisz swoje imię i zobacz, komu kupujesz prezent. Ciii, nikomu nie mów! 🎁`;
+    $("wynik").style.display = "block";
+  };
+
+  $("kopiuj").onclick = async () => {
+    await navigator.clipboard.writeText($("wiadomosc").value);
+    $("kopiuj").textContent = "✅ Skopiowano";
+  };
+</script>
+</body>
+</html>

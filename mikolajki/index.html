@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Losowanie Mikołajkowe 🎅</title>
+<style>
+  :root { --czerwien:#b3202a; --czerwien2:#8c141d; --zielen:#1f5e3b; --krem:#fdf6ec; --zloto:#d4a437; --brak:#6b5446; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:60px 20px 30px;
+    background:radial-gradient(ellipse at top, #24543c 0%, #0e2318 70%) fixed;
+    font-family:"Trebuchet MS", system-ui, sans-serif; color:#2b1a12; overflow-x:hidden;
+  }
+  .snieg { position:fixed; inset:0; pointer-events:none; z-index:0; }
+  .platek { position:absolute; top:-20px; color:#fff; opacity:.8; animation:spadanie linear infinite; }
+  @keyframes spadanie { to { transform:translateY(110vh) rotate(360deg); } }
+
+  .karta {
+    position:relative; z-index:1; width:100%; max-width:440px; background:var(--krem);
+    border-radius:22px; padding:34px 26px 26px; text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.45); border:4px solid var(--zloto);
+  }
+  .czapka { font-size:56px; line-height:1; margin-top:-70px; filter:drop-shadow(0 6px 8px rgba(0,0,0,.3)); }
+  h1 { font-family:Georgia, serif; color:var(--czerwien); margin:10px 0 4px; font-size:28px; }
+  .pod { color:var(--brak); margin:0 0 24px; font-size:15px; }
+  label { display:block; text-align:left; font-weight:bold; font-size:14px; margin:14px 0 6px; color:var(--zielen); }
+  input, textarea {
+    width:100%; padding:14px 16px; font-size:17px; border:2px solid #e2d3bf; border-radius:12px;
+    background:#fff; outline:none; transition:border-color .2s; font-family:inherit;
+  }
+  textarea { min-height:110px; resize:vertical; font-size:16px; }
+  input:focus, textarea:focus { border-color:var(--zielen); }
+  button {
+    margin-top:18px; width:100%; padding:15px; font-size:18px; font-weight:bold; color:#fff; cursor:pointer;
+    background:linear-gradient(var(--czerwien), var(--czerwien2)); border:none; border-radius:12px;
+    box-shadow:0 4px 0 #5e0d13; transition:transform .1s;
+  }
+  button:active { transform:translateY(2px); box-shadow:0 2px 0 #5e0d13; }
+  button:disabled { opacity:.6; cursor:wait; }
+  button.zielony { background:linear-gradient(#2a7a4e, var(--zielen)); box-shadow:0 4px 0 #0f3320; font-size:16px; padding:12px; margin-top:10px; }
+  .blad { color:var(--czerwien); min-height:22px; margin:12px 0 0; font-size:15px; }
+
+  #wynik { display:none; }
+  .witaj { font-size:22px; margin:6px 0 4px; }
+  .prezent { font-size:56px; animation:podskok 1s ease infinite alternate; }
+  @keyframes podskok { to { transform:translateY(-10px) rotate(-6deg); } }
+  .osoba { font-family:Georgia, serif; font-size:42px; color:var(--zielen); font-weight:bold; margin:4px 0 6px; }
+  .sza { font-size:14px; color:var(--brak); margin:0 0 20px; }
+
+  .ramka { text-align:left; border-radius:14px; padding:16px; margin-top:14px; }
+  .ramka h3 { margin:0 0 8px; font-size:16px; }
+  .jego { background:#fff; border:2px dashed var(--zloto); }
+  .jego h3 { color:var(--czerwien); }
+  .jego p { margin:0; white-space:pre-wrap; font-size:16px; line-height:1.45; }
+  .jego p.puste { color:var(--brak); font-style:italic; }
+  .moja { background:#eef5ef; border:2px solid #cfe3d5; }
+  .moja h3 { color:var(--zielen); }
+  .moja small { color:var(--brak); display:block; margin-bottom:8px; }
+  .status { min-height:20px; font-size:14px; margin:8px 0 0; text-align:center; color:var(--zielen); }
+  .status.zle { color:var(--czerwien); }
+  .link { background:none; border:none; box-shadow:none; color:var(--zielen); text-decoration:underline; font-size:15px; margin-top:14px; padding:6px; width:auto; }
+</style>
+</head>
+<body>
+<div class="snieg" id="snieg"></div>
+
+<main class="karta">
+  <div class="czapka">🎅</div>
+
+  <section id="formularz">
+    <h1>Losowanie Mikołajkowe</h1>
+    <p class="pod">Wpisz swoje imię i zobacz, komu kupujesz prezent.</p>
+    <form id="form" autocomplete="off">
+      <label for="imie">Twoje imię</label>
+      <input id="imie" list="lista" placeholder="np. Ola" required>
+      <datalist id="lista"></datalist>
+      <button id="przycisk" type="submit">🎁 Sprawdź, kogo wylosowałeś/aś</button>
+      <p class="blad" id="blad"></p>
+    </form>
+  </section>
+
+  <section id="wynik">
+    <p class="witaj" id="witaj"></p>
+    <div class="prezent">🎁</div>
+    <p class="osoba" id="osoba"></p>
+    <p class="sza">🤫 Ciii… to tajemnica!</p>
+
+    <div class="ramka jego" id="ramkaJego">
+      <h3 id="jegoTytul"></h3>
+      <p id="jegoZyczenie" class="puste">Ładuję…</p>
+    </div>
+
+    <div class="ramka moja" id="ramkaMoja">
+      <h3>📝 Twoja lista życzeń</h3>
+      <small>Napisz, co chciałbyś/chciałabyś dostać. Zobaczy to tylko osoba, która Cię wylosowała.</small>
+      <textarea id="mojeZyczenie" maxlength="1000" placeholder="np. dobra książka kryminalna, ciepłe skarpety, kawa ziarnista…"></textarea>
+      <button class="zielony" id="zapisz">💾 Zapisz moje życzenia</button>
+      <p class="status" id="status"></p>
+    </div>
+
+    <button class="link" id="zamknij">Ukryj wynik</button>
+  </section>
+</main>
+
+<script src="ustawienia.js"></script>
+<script src="mikolaj.js"></script>
+<script src="losowanie.js"></script>
+<script>
+  // ---------- płatki śniegu ----------
+  const snieg = document.getElementById("snieg");
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement("div");
+    p.className = "platek";
+    p.textContent = "❄";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.fontSize = 8 + Math.random() * 16 + "px";
+    p.style.animationDuration = 6 + Math.random() * 10 + "s";
+    p.style.animationDelay = -Math.random() * 16 + "s";
+    snieg.appendChild(p);
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const dane = window.LOSOWANIE;
+  const URL_ZYCZEN = (window.USTAWIENIA && window.USTAWIENIA.adresZyczen || "").trim();
+  let ja = null; // imię zalogowanej osoby
+
+  if (!dane) {
+    $("blad").textContent = "Losowanie jeszcze się nie odbyło.";
+    $("przycisk").disabled = true;
+  } else {
+    Object.values(dane.osoby).map((o) => o.imie).sort((a, b) => a.localeCompare(b, "pl"))
+      .forEach((im) => { const o = document.createElement("option"); o.value = im; $("lista").appendChild(o); });
+  }
+
+  // polska heurystyka: imiona żeńskie zwykle kończą się na "a"
+  const zenskie = (im) => /a$/i.test(im.trim());
+
+  // ---------- życzenia (Google Apps Script) ----------
+  async function pobierzZyczenie(imie) {
+    const r = await fetch(URL_ZYCZEN + "?imie=" + encodeURIComponent(Mikolaj.norm(imie)) + "&t=" + Date.now());
+    const j = await r.json();
+    return (j.zyczenie || "").toString();
+  }
+
+  async function zapiszZyczenie(imie, tekst) {
+    // text/plain = brak zapytania wstępnego CORS, Apps Script to obsługuje
+    const r = await fetch(URL_ZYCZEN, {
+      method: "POST",
+      body: JSON.stringify({ klucz: Mikolaj.norm(imie), imie, zyczenie: tekst }),
+    });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.blad || "błąd zapisu");
+  }
+
+  async function pokazZyczenia(ja, wylosowany) {
+    $("jegoTytul").textContent = `🎄 ${wylosowany} ${zenskie(wylosowany) ? "chciałaby" : "chciałby"} dostać:`;
+    if (!URL_ZYCZEN) {
+      $("ramkaJego").style.display = "none";
+      $("ramkaMoja").style.display = "none";
+      return;
+    }
+    $("jegoZyczenie").className = "puste";
+    $("jegoZyczenie").textContent = "Ładuję…";
+    $("mojeZyczenie").value = "";
+    $("mojeZyczenie").disabled = true;
+    try {
+      const [jego, moje] = await Promise.all([pobierzZyczenie(wylosowany), pobierzZyczenie(ja)]);
+      if (jego.trim()) {
+        $("jegoZyczenie").className = "";
+        $("jegoZyczenie").textContent = jego;
+      } else {
+        $("jegoZyczenie").textContent =
+          `${wylosowany} jeszcze nic nie ${zenskie(wylosowany) ? "wpisała" : "wpisał"}. Zajrzyj tu później! 🕯️`;
+      }
+      $("mojeZyczenie").value = moje;
+    } catch (e) {
+      $("jegoZyczenie").textContent = "Nie udało się wczytać życzeń. Odśwież stronę za chwilę.";
+    }
+    $("mojeZyczenie").disabled = false;
+  }
+
+  // ---------- logowanie imieniem ----------
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("blad").textContent = "";
+    $("przycisk").disabled = true;
+    $("przycisk").textContent = "🔓 Otwieram kopertę…";
+    const w = await Mikolaj.odkryj(dane, $("imie").value);
+    $("przycisk").disabled = false;
+    $("przycisk").textContent = "🎁 Sprawdź, kogo wylosowałeś/aś";
+
+    if (w.blad === "imie") { $("blad").textContent = "Nie ma takiej osoby w losowaniu. Sprawdź pisownię."; return; }
+    if (w.blad) { $("blad").textContent = "Coś poszło nie tak. Odśwież stronę i spróbuj ponownie."; return; }
+
+    ja = w.imie;
+    $("witaj").innerHTML = "";
+    $("witaj").append("Witaj ", Object.assign(document.createElement("b"), { textContent: w.imie }),
+      `! ${zenskie(w.imie) ? "Wylosowałaś" : "Wylosowałeś"}:`);
+    $("osoba").textContent = w.wylosowal;
+    $("status").textContent = "";
+    $("formularz").style.display = "none";
+    $("wynik").style.display = "block";
+    pokazZyczenia(w.imie, w.wylosowal);
+  });
+
+  $("zapisz").addEventListener("click", async () => {
+    $("zapisz").disabled = true;
+    $("status").className = "status";
+    $("status").textContent = "Zapisuję…";
+    try {
+      await zapiszZyczenie(ja, $("mojeZyczenie").value.trim());
+      $("status").textContent = "✅ Zapisano! Twój Mikołaj to zobaczy.";
+    } catch (e) {
+      $("status").className = "status zle";
+      $("status").textContent = "Nie udało się zapisać. Spróbuj jeszcze raz.";
+    }
+    $("zapisz").disabled = false;
+  });
+
+  $("zamknij").addEventListener("click", () => {
+    ja = null;
+    $("wynik").style.display = "none";
+    $("formularz").style.display = "block";
+    $("imie").value = "";
+  });
+</script>
+</body>
+</html>
