@@ -2,73 +2,67 @@
 window.LOSOWANIE = {
  "wersja": 2,
  "iteracje": 200000,
- "utworzono": "2026-11-14T19:40:58.507Z",
+ "utworzono": "2026-11-15T15:10:55.362Z",
  "osoby": {
   "mariola": {
    "imie": "Mariola",
-   "sol": "hCQ3J5QRZSqsN0OQHDTY2g==",
-   "iv": "pVA3MmyqDcxuNMgH",
-   "dane": "6dU8UzD+1mnGSia2ciLzrX0QrGFP7g=="
+   "sol": "ZW3dktnWALN4xE+Su1u6WA==",
+   "iv": "pRDwa0sqHnS1fJ3P",
+   "dane": "X9fvSxpah5pstDHUeh5hyDpn736ESQ=="
   },
   "jacek": {
    "imie": "Jacek",
-   "sol": "ysu6IsJJRyneXsOg4mNWjA==",
-   "iv": "E3PO9UPFaeDF9rtO",
-   "dane": "1Kr64lKeEvpetpjEIVzBZ2G5Sw=="
+   "sol": "470q1HOFtAj3pE6GErlWig==",
+   "iv": "ncHoFhtXeonOuYWv",
+   "dane": "oWZeB6Sen5gbE5QcGNJTyp43Nz7sCeIoMg=="
   },
   "lukasz": {
    "imie": "Łukasz",
-   "sol": "TjYRltE4Yw6xIZPSfu/J9A==",
-   "iv": "REJchJMChdpOUnmC",
-   "dane": "djMnqWHRZqVxMJgofLh381vwJSD4"
+   "sol": "r7KuZwVSgPdu1UpiefhJ2A==",
+   "iv": "WwCP9Lh8sJLP166X",
+   "dane": "UOJOjx5pAePzD2AHwhyrn/lkHQ=="
   },
   "ola": {
    "imie": "Ola",
-   "sol": "djMysbQ6AJNnsmq7/qPVAA==",
-   "iv": "cydp0TG673n0aLIC",
-   "dane": "Qanp+Ex/2hIlmCo4oRLeWqEpxg9k7g=="
+   "sol": "OwLtvs/VFCP/0psIojf9mw==",
+   "iv": "5Yl0V9ngp6S+Ksjm",
+   "dane": "vJA7XIjzFpRs8N6MNNBSYyz53XmTtg=="
   },
   "sebastian": {
    "imie": "Sebastian",
-   "sol": "eQDPt7DmOc1+HJ76+X2bXw==",
-   "iv": "so9bOG7AaU06+z3I",
-   "dane": "cYxMYtXgirXjVrJUqaiivOIJpAoe9Q=="
+   "sol": "ySDVsj6Ne+QGub5bExkEyg==",
+   "iv": "5mYSM7eJXLuAt/M+",
+   "dane": "DMjvPOfZwONegZSz6psG0LjTI3Sk"
   },
   "daniel": {
    "imie": "Daniel",
-   "sol": "Iyvgy12w3aQEDr1rDMCutA==",
-   "iv": "cFzAulmwEu87XJHI",
-   "dane": "OJAPXLnsjpALSTJrXXIkIeU6NLTsith4"
-  },
-  "angelika": {
-   "imie": "Angelika",
-   "sol": "XIFiiMqvacm5ARgHuGlR2Q==",
-   "iv": "0BwhgtXGX5DrKWjm",
-   "dane": "vHjbzRu5I6U4UB/uzi49E4RoYFILeri/wg=="
+   "sol": "7UgPZdAHTBR4KhG2XHqTtg==",
+   "iv": "ApXQFG2pFWId+G49",
+   "dane": "7ESz8Zu7yT1OJxEaT5pYS4HjiANevze2"
   },
   "karolina": {
    "imie": "Karolina",
-   "sol": "uKI16Cuz45rzoiBAYLAPQg==",
-   "iv": "m75PKuKCZ9uMWRC9",
-   "dane": "EFw3SO/nlhnWMViU8H2bt4aVDvKDmpQ="
+   "sol": "9pY6BpcDficIqWkJtd1XMw==",
+   "iv": "kz4YZLo8UtWPKH9S",
+   "dane": "EVqAX9DDgZwbONqZYn4kof3L/dmFcOU="
   },
   "konrad": {
    "imie": "Konrad",
-   "sol": "j9b16SsPT8erD7bpGi7Ghg==",
-   "iv": "y3oZ3phjNTw93wli",
-   "dane": "tv3kOtf+N8JJai4kUpKlxXOdG2tl"
+   "sol": "lHKltetBVP6OpYAlOokXFQ==",
+   "iv": "HffD386lXrLr9BpT",
+   "dane": "h09gdaZVBwDKo8U47xLaoSDOuiO9"
   },
   "pawel": {
    "imie": "Paweł",
-   "sol": "usag04AzP1A1eN14RSzKLw==",
-   "iv": "+4QvIvZVeTUbYJWW",
-   "dane": "nLzgCXU6477+nQUmKG0O87wK+2SE0xI="
+   "sol": "wqv6zxv4XnTwSDumhRS+GA==",
+   "iv": "uFWA7EehoHBIhy7F",
+   "dane": "XFENBo/iu6vw30yk8LKv/qjxajeLFw=="
   },
   "anita": {
    "imie": "Anita",
-   "sol": "opZXhrgeaqq4Gz6I/QM5Dg==",
-   "iv": "1J6Np+t5gXy6T6vG",
-   "dane": "P4d/idihvp5bHfXq8VYd6Fi1cw9F46qS"
+   "sol": "YU7kvlW/igr2hzWn5Oh6zQ==",
+   "iv": "kBgml00FcYPs7Laf",
+   "dane": "/p27A33WCyq2G/lIcqU69ZvJWO5HSlQ="
   }
  }
 };
