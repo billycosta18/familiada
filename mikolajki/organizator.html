@@ -23,14 +23,6 @@
   <code>losowanie.js</code>, który wrzucasz na GitHuba w miejsce starego.</p>
 
 
-<div class="zyczenia">
-  <h2>🎁 Lista życzeń</h2>
-  <p>Kliknij raz. Utworzy się darmowy schowek na życzenia (bez zakładania konta), a strona od razu sprawdzi, czy działa zapis i odczyt.</p>
-  <button id="uruchom">🚀 Uruchom listę życzeń</button>
-  <div id="wynikZyczen"></div>
-</div>
-<hr>
-<h2>🎲 Nowe losowanie</h2>
 <p>Uczestnicy (jedno imię w linii):</p>
 <textarea id="imiona">Mariola
 Jacek
@@ -78,38 +70,6 @@ Anita</textarea>
   $("kopiuj").onclick = async () => {
     await navigator.clipboard.writeText($("wiadomosc").value);
     $("kopiuj").textContent = "✅ Skopiowano";
-  };
-  // ---------- uruchomienie listy życzeń (JSONBlob) ----------
-  $("uruchom").onclick = async () => {
-    const out = $("wynikZyczen");
-    $("uruchom").disabled = true;
-    out.innerHTML = "<p>Tworzę schowek i sprawdzam…</p>";
-    const krok = (t) => (out.innerHTML += "<p>" + t + "</p>");
-    try {
-      const r = await fetch("https://jsonblob.com/api/jsonBlob", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ zyczenia: {} }),
-      });
-      if (!r.ok) throw new Error("tworzenie: HTTP " + r.status);
-      const lok = r.headers.get("Location") || r.headers.get("X-jsonblob") || "";
-      const id = lok.split("/").filter(Boolean).pop();
-      if (!id) throw new Error("serwis nie zwrócił kodu schowka (nagłówek Location niewidoczny)");
-      krok("✅ Schowek utworzony");
-      const url = "https://jsonblob.com/api/jsonBlob/" + id;
-      const test = { zyczenia: { test: { imie: "test", zyczenie: "działa" } } };
-      const p = await fetch(url, { method: "PUT", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(test) });
-      if (!p.ok) throw new Error("zapis: HTTP " + p.status);
-      krok("✅ Zapis działa");
-      const g = await (await fetch(url, { cache: "no-store", headers: { Accept: "application/json" } })).json();
-      if (!g.zyczenia || !g.zyczenia.test) throw new Error("odczyt zwrócił coś innego");
-      krok("✅ Odczyt działa");
-      await fetch(url, { method: "PUT", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ zyczenia: {} }) });
-      out.innerHTML += '<p class="ok"><b>Wszystko działa! Skopiuj ten kod i wyślij go Claude:</b></p><div class="kodBlob">' + id + '</div>';
-    } catch (e) {
-      out.innerHTML += '<p class="zle"><b>Nie działa:</b> ' + e.message + '. Skopiuj ten komunikat i wyślij go Claude.</p>';
-    }
-    $("uruchom").disabled = false;
   };
 </script>
 </body>
